@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>독서 기록 | 지니</title>
+  <meta name="description" content="지니가 읽고 기록한 책들의 감상과 기억에 남는 문장을 모아 둔 페이지입니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/sub.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container">
+      <a href="index.html" class="logo">지니</a>
+      <ul>
+        <li class="hide-sm"><a href="index.html">홈</a></li>
+        <li><a href="ai-archive.html">AI 아카이브</a></li>
+        <li><a href="reading.html" class="on">독서 기록</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow">Reading Log</span>
+      <h1>독서 기록</h1>
+      <p>책을 읽고 기록하는 시간은 생각을 넓혀 주는 가장 조용한 시간이에요. 읽은 책과 마음에 남은 문장을 이곳에 모아 둡니다.</p>
+      <div class="stats">
+        <div class="stat"><b id="done">0</b><span>권 읽음</span></div>
+        <div class="stat"><b id="reading">0</b><span>권 읽는 중</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="filters" id="filters">
+        <button class="on" data-filter="all">전체</button>
+        <button data-filter="읽는 중">읽는 중</button>
+        <button data-filter="다 읽음">다 읽음</button>
+        <button data-filter="읽고 싶은 책">읽고 싶은 책</button>
+      </div>
+
+      <div class="grid" id="list">
+        <!-- 책 하나 = article 하나. data-tag: 읽는 중 / 다 읽음 / 읽고 싶은 책 -->
+        <article class="entry" data-tag="읽는 중">
+          <div class="book-top">
+            <div class="cover" style="background:#c0603f">책 제목</div>
+            <div>
+              <div class="meta"><span class="tag">읽는 중</span><span>2026.12 ~</span></div>
+              <h3>지금 읽고 있는 책 제목</h3>
+              <p>저자 이름</p>
+            </div>
+          </div>
+          <p>이 책을 고른 이유나 지금까지 읽으며 든 생각을 짧게 적어요.</p>
+        </article>
+
+        <article class="entry" data-tag="다 읽음">
+          <div class="book-top">
+            <div class="cover" style="background:#6b7046">책 제목</div>
+            <div>
+              <div class="meta"><span class="tag olive">다 읽음</span><span>2026.11</span></div>
+              <h3>다 읽은 책 제목</h3>
+              <p>저자 이름 · <span class="stars">★★★★★</span></p>
+            </div>
+          </div>
+          <p class="quote">마음에 남은 한 문장을 이곳에 적어요.</p>
+          <p>읽고 나서 달라진 생각이나 한 줄 감상을 남겨요.</p>
+        </article>
+
+        <article class="entry" data-tag="다 읽음">
+          <div class="book-top">
+            <div class="cover" style="background:#9e4a2e">책 제목</div>
+            <div>
+              <div class="meta"><span class="tag olive">다 읽음</span><span>2026.10</span></div>
+              <h3>또 다른 책 제목</h3>
+              <p>저자 이름 · <span class="stars">★★★★☆</span></p>
+            </div>
+          </div>
+          <p class="quote">기억하고 싶은 문장.</p>
+          <p>일상이나 일에 어떻게 적용해 보고 싶은지도 적어 두면 좋아요.</p>
+        </article>
+
+        <article class="entry" data-tag="읽고 싶은 책">
+          <div class="book-top">
+            <div class="cover" style="background:#d9a38c">책 제목</div>
+            <div>
+              <div class="meta"><span class="tag">읽고 싶은 책</span></div>
+              <h3>읽고 싶은 책 제목</h3>
+              <p>저자 이름</p>
+            </div>
+          </div>
+          <p>어디서 알게 됐는지, 왜 읽고 싶은지 메모해요.</p>
+        </article>
+      </div>
+
+      <a href="index.html#life" class="back">← 메인으로 돌아가기</a>
+    </div>
+  </main>
+
+  <footer>© 2026 지니. All rights reserved.</footer>
+
+  <script>
+    const entries = [...document.querySelectorAll('#list .entry')];
+    document.getElementById('done').textContent = entries.filter(e => e.dataset.tag === '다 읽음').length;
+    document.getElementById('reading').textContent = entries.filter(e => e.dataset.tag === '읽는 중').length;
+    document.getElementById('filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('on', b === btn));
+      const f = btn.dataset.filter;
+      entries.forEach(el => { el.hidden = f !== 'all' && el.dataset.tag !== f; });
+    });
+  </script>
+</body>
+</html>

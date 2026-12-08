@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 공부 아카이브 | 지니</title>
+  <meta name="description" content="지니가 AI 자동화를 공부하며 배운 것들을 기록하는 아카이브입니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/sub.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container">
+      <a href="index.html" class="logo">지니</a>
+      <ul>
+        <li class="hide-sm"><a href="index.html">홈</a></li>
+        <li><a href="ai-archive.html" class="on">AI 아카이브</a></li>
+        <li><a href="reading.html">독서 기록</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow">AI Study Archive</span>
+      <h1>AI 공부 아카이브</h1>
+      <p>반복되는 일은 AI에게 맡기고, 사람만이 할 수 있는 이야기에 집중하기 위해 공부하고 있어요. 배운 것과 직접 해 본 것을 이곳에 차곡차곡 쌓아 둡니다.</p>
+      <div class="stats">
+        <div class="stat"><b id="count">0</b><span>개의 기록</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="filters" id="filters">
+        <button class="on" data-filter="all">전체</button>
+        <button data-filter="콘텐츠 자동화">콘텐츠 자동화</button>
+        <button data-filter="마케팅 효율화">마케팅 효율화</button>
+        <button data-filter="툴 사용법">툴 사용법</button>
+        <button data-filter="배운 점">배운 점</button>
+      </div>
+
+      <div class="grid" id="list">
+        <!-- 기록 하나 = article 하나. 맨 위에 새 기록을 추가하세요. -->
+        <article class="entry" data-tag="콘텐츠 자동화">
+          <div class="meta"><span>2026.12</span><span class="tag">콘텐츠 자동화</span></div>
+          <h3>AI로 블로그 초안 빠르게 쓰기</h3>
+          <p>주제와 경험 메모만 정리해 두고, 초안 작성은 AI와 함께 해 봤어요.</p>
+          <ul>
+            <li>내 말투 예시를 먼저 보여 주면 결과가 훨씬 자연스러워요</li>
+            <li>사실 확인과 마지막 다듬기는 꼭 직접 하기</li>
+          </ul>
+        </article>
+
+        <article class="entry" data-tag="마케팅 효율화">
+          <div class="meta"><span>2026.11</span><span class="tag olive">마케팅 효율화</span></div>
+          <h3>반복 업무를 자동으로 정리하기</h3>
+          <p>매주 손으로 하던 데이터 정리를 자동화 도구로 묶어 봤어요.</p>
+          <ul>
+            <li>먼저 "매번 똑같이 하는 일"부터 목록으로 적기</li>
+            <li>작게 하나씩 자동화하는 게 오래 가요</li>
+          </ul>
+        </article>
+
+        <article class="entry" data-tag="배운 점">
+          <div class="meta"><span>2026.10</span><span class="tag">배운 점</span></div>
+          <h3>AI 공부를 시작하며</h3>
+          <p>네 아이를 키우며 일하는 엄마에게 시간은 가장 귀한 자원이라, 그 시간을 되찾는 방법으로 AI를 공부하기 시작했어요.</p>
+        </article>
+      </div>
+
+      <a href="index.html#ai" class="back">← 메인으로 돌아가기</a>
+    </div>
+  </main>
+
+  <footer>© 2026 지니. All rights reserved.</footer>
+
+  <script>
+    const entries = [...document.querySelectorAll('#list .entry')];
+    document.getElementById('count').textContent = entries.length;
+    document.getElementById('filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('on', b === btn));
+      const f = btn.dataset.filter;
+      entries.forEach(el => { el.hidden = f !== 'all' && el.dataset.tag !== f; });
+    });
+  </script>
+</body>
+</html>
